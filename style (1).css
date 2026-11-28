@@ -1,0 +1,739 @@
+
+/* ================================
+   01. RESET & FOUNDATION
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --bg: #f5f3ee;
+  --text: #292823;
+  --muted: #89867f;
+  --line: rgba(41, 40, 35, 0.14);
+  --accent: #777166;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #b8b3aa transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 5px;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* ================================
+   02. SCREEN FOUNDATION
+================================ */
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.opening {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  overflow: hidden;
+}
+
+.memories {
+  display: none;
+  opacity: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+
+/* ================================
+   03. OPENING SCREEN
+================================ */
+
+.opening-content {
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  animation: openingReveal 1.4s var(--ease) both;
+}
+
+.eyebrow {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.opening-title {
+  font-family: var(--serif);
+  font-size: clamp(45px, 8vw, 76px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin-top: 32px;
+}
+
+.opening-description {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 24px;
+}
+
+
+/* ================================
+   04. ENTER BUTTON
+================================ */
+
+.enter-button {
+  margin-top: 42px;
+  min-width: 190px;
+  height: 50px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  padding: 0 22px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.25s var(--ease);
+}
+
+.button-arrow {
+  font-size: 14px;
+  transition: transform 0.4s var(--ease);
+}
+
+.enter-button:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .enter-button:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .enter-button:hover .button-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+
+/* ================================
+   05. OPENING FOOTER
+================================ */
+
+.opening-footer {
+  position: absolute;
+  bottom: 28px;
+  left: 30px;
+  right: 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.6px;
+}
+
+
+/* ================================
+   06. MEMORY PAGE HEADER
+================================ */
+
+.memory-header {
+  width: 100%;
+  padding: 28px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-label,
+.photo-count {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: var(--muted);
+}
+
+
+/* ================================
+   07. MEMORY INTRO
+================================ */
+
+.memory-intro {
+  padding: 130px 24px 90px;
+  text-align: center;
+}
+
+.memory-intro h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  margin-top: 25px;
+}
+
+.intro-description {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+
+
+/* ================================
+   08. PHOTO COLLECTION
+================================ */
+
+.photo-collection {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 7% 160px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px 11%;
+  align-items: start;
+}
+
+.photo-card {
+  position: relative;
+  width: 100%;
+}
+
+.photo-one {
+  margin-top: 0;
+}
+
+.photo-two {
+  margin-top: 150px;
+}
+
+.photo-three {
+  width: 83%;
+  margin-left: 17%;
+  margin-top: -20px;
+}
+
+.photo-four {
+  width: 88%;
+  margin-top: 120px;
+}
+
+
+/* ================================
+   09. PHOTO BUTTON
+================================ */
+
+.photo-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #e6e2db;
+  text-align: left;
+}
+
+.photo-one .photo-button {
+  aspect-ratio: 4 / 5;
+}
+
+.photo-two .photo-button {
+  aspect-ratio: 3 / 4;
+}
+
+.photo-three .photo-button {
+  aspect-ratio: 4 / 5;
+}
+
+.photo-four .photo-button {
+  aspect-ratio: 3 / 4;
+}
+
+.photo-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transform: scale(1.001);
+
+  transition:
+    transform 1.2s var(--ease),
+    filter 0.8s ease;
+}
+
+.photo-overlay {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+
+  padding: 22px 18px;
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: white;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.42),
+    transparent
+  );
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s var(--ease);
+}
+
+@media (hover: hover) {
+  .photo-button:hover img {
+    transform: scale(1.045);
+  }
+
+  .photo-button:hover .photo-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.photo-button:active img {
+  transform: scale(0.985);
+}
+
+
+/* ================================
+   10. PHOTO CAPTIONS
+================================ */
+
+.photo-caption {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding-top: 17px;
+}
+
+.photo-number {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.photo-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+
+/* ================================
+   11. MEMORY ENDING
+================================ */
+
+.memory-ending {
+  padding: 100px 25px 140px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.memory-ending h2 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-top: 28px;
+}
+
+.ending-description {
+  margin-top: 25px;
+  font-size: 11px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+
+/* ================================
+   12. BACK BUTTON
+================================ */
+
+.back-button {
+  margin-top: 45px;
+  padding: 15px 20px;
+
+  border: 1px solid var(--line);
+  border-radius: 100px;
+
+  font-size: 10px;
+  letter-spacing: 0.3px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.25s var(--ease);
+}
+
+.back-button:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .back-button:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+}
+
+
+/* ================================
+   13. MEMORY FOOTER
+================================ */
+
+.memory-footer {
+  padding: 24px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+
+/* ================================
+   14. PHOTO VIEWER
+================================ */
+
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  background: rgba(29, 28, 26, 0.96);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 60px 24px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+.photo-viewer.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.photo-viewer img {
+  width: auto;
+  max-width: 90%;
+  max-height: 78vh;
+  object-fit: contain;
+
+  transform: scale(0.94);
+
+  transition: transform 0.7s var(--ease);
+}
+
+.photo-viewer.active img {
+  transform: scale(1);
+}
+
+.close-viewer {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+
+  color: white;
+  font-size: 32px;
+  font-weight: 300;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.3s var(--ease);
+}
+
+.close-viewer:active {
+  transform: scale(0.85) rotate(90deg);
+}
+
+.viewer-caption {
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+}
+
+
+/* ================================
+   15. REVEAL ANIMATIONS
+================================ */
+
+@keyframes openingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s var(--ease);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ================================
+   16. MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+  .opening {
+    padding: 24px;
+  }
+
+  .opening-title {
+    font-size: clamp(43px, 12vw, 62px);
+    letter-spacing: -1.5px;
+    margin-top: 27px;
+  }
+
+  .opening-description {
+    font-size: 11px;
+    margin-top: 20px;
+  }
+
+  .enter-button {
+    margin-top: 36px;
+    height: 48px;
+    min-width: 180px;
+  }
+
+  .opening-footer {
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .memory-header {
+    padding: 22px 6%;
+  }
+
+  .archive-label,
+  .photo-count {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .memory-intro {
+    padding: 100px 20px 65px;
+  }
+
+  .memory-intro h2 {
+    font-size: 43px;
+    letter-spacing: -1px;
+    margin-top: 22px;
+  }
+
+  .intro-description {
+    font-size: 10px;
+    margin-top: 18px;
+  }
+
+  .photo-collection {
+    padding: 10px 7% 100px;
+    gap: 75px 7%;
+  }
+
+  .photo-one {
+    width: 100%;
+  }
+
+  .photo-two {
+    width: 100%;
+    margin-top: 95px;
+  }
+
+  .photo-three {
+    width: 92%;
+    margin-left: 8%;
+    margin-top: -10px;
+  }
+
+  .photo-four {
+    width: 95%;
+    margin-top: 70px;
+  }
+
+  .photo-caption {
+    padding-top: 12px;
+    gap: 9px;
+  }
+
+  .photo-number {
+    font-size: 8px;
+  }
+
+  .photo-text {
+    font-size: 11px;
+  }
+
+  .photo-overlay {
+    opacity: 1;
+    transform: translateY(0);
+    padding: 15px 12px;
+    font-size: 8px;
+  }
+
+  .memory-ending {
+    padding: 85px 20px 100px;
+  }
+
+  .memory-ending h2 {
+    font-size: 43px;
+  }
+
+  .ending-description {
+    font-size: 10px;
+  }
+
+  .memory-footer {
+    padding: 20px 6%;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .photo-viewer {
+    padding: 50px 15px;
+  }
+
+  .photo-viewer img {
+    max-width: 95%;
+    max-height: 75vh;
+  }
+
+  .close-viewer {
+    top: 15px;
+    right: 18px;
+  }
+
+}
+
+
+/* ================================
+   17. REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
